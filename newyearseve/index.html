@@ -27,7 +27,7 @@
     <meta property="og:title" content="Times Square NYE 2027 en Vivo - Ledesmita TV">
     <meta property="og:description"
         content="Vive la fiesta de Año Nuevo 2027 desde Times Square, Nueva York. Transmisión especial en directo y multi-cámara.">
-    <meta property="og:image" content="img/poster-og.png">
+    <meta property="og:image" content="img/poster-og-nye-2027.png">
 
     <!-- Twitter Card SEO -->
     <meta name="twitter:card" content="summary_large_image">
@@ -556,7 +556,7 @@
                 title: 'Señal Privada • Ledesmita TV',
                 type: 'm3u8',
                 url: 'https://183.giatvcdn.com/ssh101/ssh101/ledesmitatv/playlist.m3u8',
-                poster: '../img/Poster-Ledesmita-TV.png',
+                poster: '../img/poster-nye-2027.png',
                 icon: 'fa-solid fa-tower-broadcast'
             },
             {
@@ -580,7 +580,7 @@
                 label: 'YouTube',
                 title: 'Señal Oficial • YouTube Live',
                 type: 'iframe',
-                url: 'https://www.youtube.com/embed/live_stream?channel=UC_ID_DEL_CANAL&autoplay=1',
+                url: 'https://www.youtube.com/embed/kZackymDm1Y?autoplay=1',
                 icon: 'fa-brands fa-youtube'
             },
             {
@@ -615,21 +615,53 @@
                 icon: 'fa-solid fa-video'
             },
             {
+                id: 'cam-ts-crossroads',
+                label: 'TS Crossroads',
+                title: 'Times Square Crossroads • EarthCam Live',
+                type: 'iframe',
+                url: 'https://www.youtube.com/embed/KHy_n-EMWY8?autoplay=1',
+                icon: 'fa-solid fa-video'
+            },
+            {
+                id: 'cam-ts-1515',
+                label: 'TS: 1515 Broadway',
+                title: 'Times Square: 1515 Broadway View Live • AE Signage',
+                type: 'iframe',
+                url: 'https://www.youtube.com/embed/X4P3JK-pIxo?autoplay=1',
+                icon: 'fa-solid fa-video'
+            },
+            {
+                id: 'cam-ts-1540',
+                label: 'TS: 1540 Broadway',
+                title: 'Times Square: 1540 Broadway View Live • AE Signage',
+                type: 'iframe',
+                url: 'https://www.youtube.com/embed/lOU7-4_0Isw?autoplay=1',
+                icon: 'fa-solid fa-video'
+            },
+            {
                 id: 'cam-ts-1560',
                 label: 'TS: 1560 Broadway',
                 title: 'Times Square: 1560 Broadway View Live • AE Signage',
                 type: 'iframe',
-                url: 'https://www.youtube.com/embed/VXo0VqVcbK4&autoplay=1',
+                url: 'https://www.youtube.com/embed/VXo0VqVcbK4?autoplay=1',
                 icon: 'fa-solid fa-video'
             },
             {
-                id: 'cam-times-square-2',
-                label: 'Cámara Plaza',
-                title: 'Evento NYE 2027 • Vista General Times Square',
+                id: 'cam-duffy-square',
+                label: 'Duffy Square',
+                title: 'Times Square: Duffy Square 4K View Live • AE Signage',
                 type: 'iframe',
-                url: 'https://player.kick.com/ledesmitatv',
-                icon: 'fa-solid fa-camera'
-            }
+                url: 'https://www.youtube.com/embed/pv-2pVViNwc?autoplay=1',
+                icon: 'fa-solid fa-video'
+            },
+            {
+                id: 'cam-ts-surveillancemap',
+                label: 'TS: SurveillanceMap Live Cam',
+                title: 'Times Square: Live Cam • Surveillance Map Foundation',
+                type: 'iframe',
+                url: 'https://www.youtube.com/embed/mkX71WMAmNI?autoplay=1',
+                icon: 'fa-solid fa-video'
+            },
         ];
 
         // =========================================================================
@@ -754,7 +786,7 @@
                 const posterAttr = selected.poster ? `poster="${selected.poster}"` : '';
 
                 viewport.innerHTML = `
-                    <video id="vjs-hls-player" class="video-js vjs-default-skin vjs-big-play-centered" controls preload="auto" playsinline ${posterAttr}>
+                    <video id="vjs-hls-player" class="video-js vjs-default-skin vjs-big-play-centered" autoplay controls preload="auto" playsinline ${posterAttr}>
                         <source src="${selected.url}" type="application/x-mpegURL">
                     </video>
                 `;
