@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="es" class="dark scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="icon" type="image/png" href="img/logo-s.png">
+
+    <!-- SEO Meta Tags Primarios -->
+    <title>Times Square NYE 2027 en Vivo - Especial Año Nuevo | Ledesmita TV</title>
+    <meta name="title" content="Times Square NYE 2027 en Vivo - Especial Año Nuevo | Ledesmita TV">
+    <meta name="description"
+        content="Únete a la transmisión especial de Año Nuevo Times Square NYE 2027 en vivo por Ledesmita TV. Sigue el conteo regresivo, la caída de la bola de cristal y celebraciones alrededor del mundo.">
+    <meta name="keywords"
+        content="Times Square NYE 2027, Año Nuevo 2027 en vivo, New Years Eve Times Square, Ledesmita TV, caída de la bola Times Square, Año Nuevo Nueva York en vivo">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="Spanish">
+    <meta name="author" content="Ledesmita TV">
+    <meta name="theme-color" content="#080d1a">
+    <link rel="canonical" href="https://ledesmitatv.vercel.app/newyearseve">
+
+    <!-- Open Graph / Facebook / WhatsApp SEO -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ledesmitatv.vercel.app/newyearseve">
+    <meta property="og:site_name" content="Ledesmita TV">
+    <meta property="og:title" content="Times Square NYE 2027 en Vivo - Ledesmita TV">
+    <meta property="og:description"
+        content="Vive la fiesta de Año Nuevo 2027 desde Times Square, Nueva York. Transmisión especial en directo y multi-cámara.">
+    <meta property="og:image" content="img/poster-og.png">
+
+    <!-- Twitter Card SEO -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@LedesmitaTV">
+    <meta name="twitter:creator" content="@LedesmitaTV">
+    <meta name="twitter:title" content="Times Square NYE 2027 en Vivo - Ledesmita TV">
+    <meta name="twitter:description"
+        content="Sigue el especial de Año Nuevo 2027 desde Times Square en vivo por Kick y la App de Ledesmita TV.">
+    <meta name="twitter:image" content="img/poster-og.png">
+
+    <!-- JSON-LD Structured Data Schema.org -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BroadcastEvent",
+      "name": "Times Square New Year's Eve 2027 en Vivo",
+      "description": "Cobertura especial en directo de las celebraciones de Año Nuevo 2027 desde Times Square, Nueva York y el mundo.",
+      "startDate": "2026-12-31T17:00:00-05:00",
+      "endDate": "2027-01-01T00:30:00-05:00",
+      "isLiveBroadcast": true,
+      "location": {
+        "@type": "Place",
+        "name": "Times Square",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "New York",
+          "addressRegion": "NY",
+          "addressCountry": "US"
+        }
+      },
+      "organizer": {
+        "@type": "Organization",
+        "name": "Ledesmita TV",
+        "url": "https://ledesmitatv.vercel.app/"
+      }
+    }
+    </script>
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            bg: '#080d1a',        // Azul muy oscuro para el fondo
+                            card: '#0f172a',      // Azul noche para tarjetas
+                            cardHover: '#1e293b', // Hover azul slate
+                            border: '#1e3a8a33',   // Borde sutil azul
+                            cyan: '#38bdf8',      // Cian brillante
+                            blue: '#2563eb',      // Azul primario
+                            darkBlue: '#1e40af'   // Azul secundario
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        audiowide: ['Audiowide', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Video.js CSS y JS para señales HLS (.m3u8) -->
+    <link href="https://vjs.zencdn.net/8.10.0/video-js.css" rel="stylesheet" />
+    <script src="https://vjs.zencdn.net/8.10.0/video.min.js"></script>
+
+    <!-- Google Fonts: Audiowide & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Audiowide&family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #080d1a;
+            color: #f8fafc;
+        }
+
+        /* Fondo sutil estrellado adaptado al azul oscuro */
+        .starry-sky {
+            background-image:
+                radial-gradient(1px 1px at 20px 30px, #38bdf866, rgba(0, 0, 0, 0)),
+                radial-gradient(1px 1px at 80px 120px, #ffffff55, rgba(0, 0, 0, 0)),
+                radial-gradient(1.5px 1.5px at 160px 70px, #38bdf855, rgba(0, 0, 0, 0)),
+                radial-gradient(1px 1px at 250px 180px, #ffffff44, rgba(0, 0, 0, 0)),
+                radial-gradient(1.5px 1.5px at 340px 40px, #38bdf844, rgba(0, 0, 0, 0));
+            background-size: 400px 250px;
+        }
+
+        /* Ajuste responsivo para Video.js */
+        .video-js {
+            width: 100% !important;
+            height: 100% !important;
+        }
+
+        /* Custom Scrollbar azulado */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #080d1a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #1e3a8a;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2563eb;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-brand-bg starry-sky text-gray-100 min-h-screen flex flex-col justify-between selection:bg-brand-blue selection:text-white">
+
+    <!-- MAIN HEADER / NAVBAR -->
+    <header class="sticky top-0 z-40 bg-brand-bg/90 backdrop-blur-md border-b border-brand-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+
+                <!-- BRAND LOGO -->
+                <a href="/"
+                    class="flex items-center gap-3 group font-audiowide text-xl sm:text-2xl text-white tracking-wide"
+                    aria-label="Ir al inicio de Ledesmita TV">
+                    <img src="../img/logo-s.png" alt="Logo de Ledesmita TV"
+                        class="h-10 sm:h-12 w-auto object-contain transition group-hover:scale-105"
+                        onerror="this.onerror=null; this.src='img/logo-s.png';">
+                    <span>Ledesmita TV</span>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium"
+                    aria-label="Navegación principal">
+                    <a href="/" class="text-gray-300 hover:text-brand-cyan transition flex items-center gap-2">
+                        <i class="fa-solid fa-house text-xs text-brand-cyan"></i> Inicio
+                    </a>
+                    <a href="#reproductor-especial"
+                        class="text-white hover:text-brand-cyan transition flex items-center gap-2">
+                        <span id="navStatusDot" class="w-2 h-2 bg-green-500 rounded-full animate-ping"></span> Señal NYE
+                        2027
+                    </a>
+                    <a href="#descargar-app"
+                        class="text-gray-300 hover:text-brand-cyan transition flex items-center gap-2">
+                        <i class="fa-solid fa-mobile-screen-button text-xs text-brand-cyan"></i> App Oficial
+                    </a>
+                </nav>
+
+                <!-- Action Button -->
+                <div class="hidden sm:flex items-center gap-3">
+                    <a href="https://kick.com/ledesmitatv" target="_blank" rel="noopener noreferrer"
+                        class="bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-black font-extrabold px-4 py-2 rounded-xl text-xs flex items-center gap-2 transition shadow-lg shadow-green-950/30">
+                        <img src="https://assets.streamlinehq.com/image/private/w_300,h_300,ar_1/f_auto/v1/icons/videos/kick-logo-99g5rc4igpw0ygzleoxf.png/kick-logo-dli3o7f9jkm1yolfj0sm6g.png"
+                            class="w-3.5 h-3.5 object-contain" alt="Kick Stream Logo">
+                        Ver en Kick
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobileMenuBtn" aria-label="Abrir menú de navegación"
+                        class="text-gray-300 hover:text-white p-2 rounded-lg focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu Dropdown -->
+        <div id="mobileMenu"
+            class="hidden md:hidden bg-brand-card border-b border-brand-border px-4 pt-2 pb-6 space-y-3">
+            <a href="/" class="mobile-link block py-2 text-gray-300 hover:text-white border-b border-brand-border/50">
+                <i class="fa-solid fa-house text-brand-cyan mr-2"></i> Volver al Inicio
+            </a>
+            <a href="#reproductor-especial"
+                class="mobile-link block py-2 text-white font-medium hover:text-brand-cyan border-b border-brand-border/50">
+                <i class="fa-solid fa-play text-green-400 mr-2"></i> Señal NYE 2027
+            </a>
+            <a href="#descargar-app" class="mobile-link block py-2 text-gray-300 hover:text-white">
+                <i class="fa-solid fa-mobile-screen-button text-brand-cyan mr-2"></i> App Oficial Play Store
+            </a>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+
+        <!-- SECCIÓN PRINCIPAL: REPRODUCTOR MULTI-FUENTE TIMES SQUARE NYE 2027 -->
+        <section id="reproductor-especial" class="pt-8 pb-6 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+
+            <!-- Título del Especial -->
+            <div class="text-center mb-6 space-y-1">
+                <span class="text-xs font-bold uppercase tracking-[0.25em] text-brand-cyan">Especial de Fin de
+                    Año</span>
+                <h1 class="font-audiowide text-2xl sm:text-4xl text-white tracking-wide">
+                    TIMES SQUARE <span class="text-brand-cyan">NYE 2027</span>
+                </h1>
+            </div>
+
+            <!-- 1. Selector de Reproductores / Señales Oficiales -->
+            <div
+                class="mb-3 bg-brand-card/90 backdrop-blur-md p-3 rounded-2xl border border-brand-border flex flex-wrap items-center justify-between gap-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-gray-400 flex items-center gap-2 pl-2">
+                    <i class="fa-solid fa-satellite-dish text-brand-cyan"></i> Señales oficiales:
+                </span>
+                <div id="playerButtonsContainer" class="flex flex-wrap items-center gap-2">
+                    <!-- Los botones se insertan automáticamente desde el array streamPlayers -->
+                </div>
+            </div>
+
+            <!-- 2. Selector Intermedio: Transmisiones o Cámaras del Evento -->
+            <div
+                class="mb-3 bg-brand-card/90 backdrop-blur-md p-3 rounded-2xl border border-brand-blue/40 flex flex-wrap items-center justify-between gap-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-sky-300 flex items-center gap-2 pl-2">
+                    <i class="fa-solid fa-video text-brand-cyan"></i> Cámaras y transmisiones del evento:
+                </span>
+                <div id="eventCamerasContainer" class="flex flex-wrap items-center gap-2">
+                    <!-- Los botones de cámaras/transmisiones del evento se insertan desde eventCameras -->
+                </div>
+            </div>
+
+            <!-- 3. Selector: Transmisiones en Vivo de Otras Personas (Conectado al reproductor principal) -->
+            <div
+                class="mb-4 bg-brand-card/90 backdrop-blur-md p-3 rounded-2xl border border-brand-cyan/30 flex flex-wrap items-center justify-between gap-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-cyan flex items-center gap-2 pl-2">
+                    <i class="fa-solid fa-users-viewfinder"></i> Transmisiones de otros Broadcasters:
+                </span>
+                <div id="communityButtonsContainer" class="flex flex-wrap items-center gap-2">
+                    <!-- Los botones de transmisiones de terceros se insertan desde communityStreams -->
+                </div>
+            </div>
+
+            <!-- Contenedor Principal del Reproductor -->
+            <div class="bg-black rounded-3xl overflow-hidden border border-brand-cyan/30 shadow-2xl shadow-blue-950/70">
+
+                <!-- Barra superior del reproductor con indicador dinámico En Vivo / Offline -->
+                <div class="bg-brand-card px-5 py-3 border-b border-brand-border flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <span id="playerStatusIndicator" class="relative flex h-2.5 w-2.5">
+                            <span
+                                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
+                        </span>
+                        <span id="activeSourceTitle" class="text-xs sm:text-sm font-bold text-white">Señal Privada •
+                            Ledesmita TV</span>
+                    </div>
+                    <span id="playerStatusBadge"
+                        class="bg-brand-blue/30 text-brand-cyan border border-brand-cyan/30 text-[10px] font-extrabold px-2.5 py-0.5 rounded uppercase">
+                        EN VIVO • HD
+                    </span>
+                </div>
+
+                <!-- Área de Video (16:9 Aspect Ratio) -->
+                <div id="playerViewport" class="relative aspect-video w-full bg-black flex items-center justify-center">
+                    <!-- Aquí se carga dinámicamente el iframe o el reproductor Video.js -->
+                </div>
+
+                <!-- Barra inferior del reproductor: Agregar transmisión en vivo al selector de comunidad -->
+                <div
+                    class="bg-brand-card px-6 py-4 border-t border-brand-border flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <p class="text-xs text-gray-300 text-center sm:text-left">
+                        ¿Vas a transmitir este evento en vivo? Pide que añadan tu live a las Transmisiones de otros Broadcasters en Discord en el canal <a
+                            href="https://discord.gg/hzNZWbj7ZS" target="_blank" rel="noopener noreferrer"
+                            class="text-brand-cyan hover:underline font-bold">『🔴』agrega-tu-live-nye-2027</a> y rellena el formulario. (Plazo hasta el 31 Dic - 3:00 PM EST)
+                    </p>
+                    <div class="flex flex-wrap items-center justify-center gap-2.5">
+                        <button type="button" onclick="openAddLiveModal()"
+                            class="bg-brand-blue hover:bg-blue-600 text-white font-bold px-3.5 py-2 rounded-xl text-xs transition flex items-center gap-1.5 border border-brand-cyan/40">
+                            <i class="fa-solid fa-file-pen"></i> Rellenar formulario
+                        </button>
+                        <a href="https://discord.gg/hzNZWbj7ZS" target="_blank" rel="noopener noreferrer"
+                            class="bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-200 border border-indigo-400/40 font-bold px-3.5 py-2 rounded-xl text-xs transition flex items-center gap-1.5">
+                            <i class="fa-brands fa-discord"></i> Servidor de Discord Oficial
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RELOJ COUNTDOWN DIGITAL / ESTADO EN VIVO / ESTADO OFFLINE -->
+            <div class="mt-8 mb-4 text-center">
+                <div id="nyeTimerWrapper" class="inline-flex flex-col items-center">
+
+                    <!-- 1. Reloj Regresivo (Antes del 31 Dic 4:00 PM) -->
+                    <div id="nyeCountdown"
+                        class="font-audiowide text-3xl sm:text-5xl md:text-6xl font-black tracking-wider text-white drop-shadow-[0_0_15px_rgba(56,189,248,0.35)] flex items-center gap-2 sm:gap-3">
+                        <div class="flex flex-col items-center">
+                            <span id="nyeDays">00</span>
+                            <span
+                                class="font-sans text-[10px] sm:text-xs font-bold uppercase tracking-widest text-brand-cyan mt-1">Días</span>
+                        </div>
+                        <span class="text-brand-cyan -mt-5">:</span>
+                        <div class="flex flex-col items-center">
+                            <span id="nyeHours">00</span>
+                            <span
+                                class="font-sans text-[10px] sm:text-xs font-bold uppercase tracking-widest text-brand-cyan mt-1">Horas</span>
+                        </div>
+                        <span class="text-brand-cyan -mt-5">:</span>
+                        <div class="flex flex-col items-center">
+                            <span id="nyeMinutes">00</span>
+                            <span
+                                class="font-sans text-[10px] sm:text-xs font-bold uppercase tracking-widest text-brand-cyan mt-1">Min</span>
+                        </div>
+                        <span class="text-brand-cyan -mt-5">:</span>
+                        <div class="flex flex-col items-center">
+                            <span id="nyeSeconds">00</span>
+                            <span
+                                class="font-sans text-[10px] sm:text-xs font-bold uppercase tracking-widest text-brand-cyan mt-1">Seg</span>
+                        </div>
+                    </div>
+
+                    <!-- 2. Estado En Vivo (31 Dic 4:00 PM hasta 1 Ene 00:30 AM) -->
+                    <div id="nyeLiveBanner"
+                        class="hidden mt-2 bg-red-600/20 border border-red-500/50 px-6 py-3 rounded-2xl flex items-center gap-3">
+                        <span class="w-3 h-3 bg-red-500 rounded-full animate-ping"></span>
+                        <span class="font-audiowide text-sm sm:text-xl text-white uppercase tracking-wider">¡Transmisión
+                            Especial En Vivo Ahora!</span>
+                    </div>
+
+                    <!-- 3. Estado Offline (A partir del 1 de Enero a las 00:30 AM) -->
+                    <div id="nyeOfflineBanner"
+                        class="hidden mt-2 bg-gray-800/60 border border-gray-600/50 px-6 py-3 rounded-2xl flex items-center gap-3">
+                        <span class="w-3 h-3 bg-gray-400 rounded-full"></span>
+                        <span
+                            class="font-audiowide text-sm sm:text-xl text-gray-300 uppercase tracking-wider">Transmisión
+                            Finalizada • Offline</span>
+                    </div>
+                </div>
+
+                <!-- Texto descriptivo central -->
+                <p class="mt-6 text-gray-300 text-sm sm:text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
+                    Únete a la transmisión especial de Año Nuevo de <strong>Ledesmita TV</strong> este <strong>31 de
+                        diciembre</strong> y disfruta en vivo de las celebraciones desde Times Square, Nueva York.
+                </p>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DESCARGA LA APP PARA VER EN VIVO -->
+        <section id="descargar-app" class="py-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center">
+            <div
+                class="bg-gradient-to-r from-brand-card via-blue-950/60 to-brand-card rounded-3xl p-8 sm:p-10 border border-brand-border shadow-2xl space-y-6">
+
+                <h2 class="text-2xl sm:text-3xl font-black text-white">
+                    ¡Descarga nuestra App para ver el especial en vivo!
+                </h2>
+
+                <p class="text-gray-300 text-sm max-w-xl mx-auto">
+                    Lleva toda la celebración de Times Square NYE 2027 en tu bolsillo. Recibe notificaciones antes de la
+                    caída de la bola de cristal y accede a todas las señales desde Android.
+                </p>
+
+                <!-- Iconos centrales -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-6 pt-2">
+                    <div
+                        class="w-20 h-20 bg-brand-bg rounded-2xl border-2 border-brand-cyan/40 flex items-center justify-center shadow-lg shadow-cyan-950/50">
+                        <img src="../img/logo-s.png" alt="App Ledesmita TV" class="h-12 w-auto object-contain">
+                    </div>
+
+                    <a href="https://play.google.com/store/apps/details?id=com.ledesmita.tv" target="_blank"
+                        rel="noopener noreferrer"
+                        class="bg-gradient-to-r from-brand-blue to-cyan-500 hover:from-blue-600 hover:to-cyan-cyan text-white px-8 py-4 rounded-2xl font-extrabold text-sm transition shadow-xl shadow-cyan-950/50 flex items-center gap-3 border border-brand-cyan/40">
+                        <i class="fa-brands fa-google-play text-2xl"></i>
+                        <div class="text-left">
+                            <span class="block text-[10px] uppercase font-semibold text-cyan-200">Disponible Gratis
+                                en</span>
+                            <span class="text-base font-bold">Google Play Store</span>
+                        </div>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL FORMULARIO: SOLICITAR INCLUSIÓN EN 『🔴』agrega-tu-live-nye-2027 -->
+    <div id="addLiveModal"
+        class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div
+            class="bg-brand-card border border-brand-cyan/40 rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl space-y-5">
+            <div class="flex items-start justify-between gap-4 border-b border-brand-border pb-4">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-brand-cyan">
+                        Canal Discord: 『🔴』agrega-tu-live-nye-2027
+                    </span>
+                    <h2 class="text-lg sm:text-xl font-black text-white mt-0.5">
+                        Añadir mi transmisión NYE 2027
+                    </h2>
+                </div>
+                <button type="button" onclick="closeAddLiveModal()" aria-label="Cerrar formulario"
+                    class="text-gray-400 hover:text-white p-1.5 rounded-lg">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <form id="addLiveForm" class="space-y-4">
+                <div>
+                    <label for="creatorName" class="block text-xs font-bold text-gray-300 mb-1">
+                        Nombre o canal del creador o Broadcaster
+                    </label>
+                    <input type="text" id="creatorName" required placeholder="Ej. Ledesmita TV / EarthCam / ..."
+                        class="w-full bg-brand-bg border border-brand-border focus:border-brand-cyan rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white outline-none">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="streamPlatform" class="block text-xs font-bold text-gray-300 mb-1">
+                            Plataforma o tipo de señal
+                        </label>
+                        <select id="streamPlatform"
+                            class="w-full bg-brand-bg border border-brand-border focus:border-brand-cyan rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white outline-none">
+                            <option value="Kick">Kick</option>
+                            <option value="YouTube">YouTube Live</option>
+                            <option value="Twitch">Twitch</option>
+                            <option value="HLS (.m3u8)">Señal HLS (.m3u8)</option>
+                            <option value="Web / Embed">Reproductor propio / Embed</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="discordHandle" class="block text-xs font-bold text-gray-300 mb-1">
+                            Usuario de Discord
+                        </label>
+                        <input type="text" id="discordHandle" required placeholder="Ej. usuario_discord"
+                            class="w-full bg-brand-bg border border-brand-border focus:border-brand-cyan rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="streamUrl" class="block text-xs font-bold text-gray-300 mb-1">
+                        URL del directo o enlace de inserción (embed / .m3u8)
+                    </label>
+                    <input type="url" id="streamUrl" required placeholder="https://..."
+                        class="w-full bg-brand-bg border border-brand-border focus:border-brand-cyan rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white outline-none">
+                </div>
+
+                <div>
+                    <label for="streamNotes" class="block text-xs font-bold text-gray-300 mb-1">
+                        Horario o detalles de la transmisión (Opcional)
+                    </label>
+                    <textarea id="streamNotes" rows="2" placeholder="Ej. Desde las 8:00 PM hora local, cobertura en vivo desde NY."
+                        class="w-full bg-brand-bg border border-brand-border focus:border-brand-cyan rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white outline-none resize-none"></textarea>
+                </div>
+
+                <div id="formSummaryBox" class="hidden bg-brand-bg border border-brand-cyan/30 rounded-2xl p-3.5 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold text-brand-cyan uppercase">Mensaje listo para 『🔴』agrega-tu-live-nye-2027</span>
+                        <button type="button" onclick="copyFormSummary()"
+                            class="text-[11px] bg-brand-blue/40 hover:bg-brand-blue text-white px-2.5 py-1 rounded-lg font-bold transition">
+                            <i class="fa-regular fa-copy mr-1"></i> Copiar
+                        </button>
+                    </div>
+                    <pre id="formSummaryText" class="text-[11px] text-gray-200 whitespace-pre-wrap font-mono"></pre>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-end gap-2.5 pt-2">
+                    <button type="submit"
+                        class="bg-brand-blue hover:bg-blue-600 text-white font-extrabold px-4 py-2.5 rounded-xl text-xs transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-check"></i> Generar solicitud
+                    </button>
+                    <a href="https://discord.gg/hzNZWbj7ZS" target="_blank" rel="noopener noreferrer"
+                        class="bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold px-4 py-2.5 rounded-xl text-xs transition flex items-center gap-1.5">
+                        <i class="fa-brands fa-discord"></i> Ir al canal en Discord
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- FOOTER (MISMO DISEÑO DEL INDEX) -->
+    <footer class="bg-brand-card border-t border-brand-border py-8 text-xs text-gray-400 mt-8">
+        <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <img src="../img/logo-s.png" alt="Logo de Ledesmita TV" class="h-7 w-auto object-contain"
+                    onerror="this.onerror=null; this.src='img/logo-s.png';">
+                <span>&copy; <span id="year"></span> Ledesmita TV. Todos los derechos reservados.</span>
+            </div>
+
+            <div class="flex items-center gap-6">
+                <a href="/" class="hover:text-brand-cyan transition">Inicio</a>
+                <a href="/dmca" target="_blank" rel="noopener noreferrer"
+                    class="hover:text-brand-cyan transition">DMCA</a>
+                <a href="/terminos-condiciones-uso" target="_blank" rel="noopener noreferrer"
+                    class="hover:text-brand-cyan transition">Términos y Condiciones</a>
+                <a href="/aviso-legal" target="_blank" rel="noopener noreferrer"
+                    class="hover:text-brand-cyan transition">Aviso Legal</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPT DE REPRODUCTORES MULTI-FUENTE, CÁMARAS DEL EVENTO, COMUNIDAD, FORMULARIO, COUNTDOWN Y ESTADOS -->
+    <script>
+        // Año dinámico en footer
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // =========================================================================
+        // 1. CONFIGURACIÓN DE REPRODUCTORES OFICIALES
+        // Tipos soportados: 'iframe' o 'm3u8' (Video.js)
+        // =========================================================================
+        const streamPlayers = [
+            {
+                id: 'Señal-m3u8',
+                label: 'Señal Privada',
+                title: 'Señal Privada • Ledesmita TV',
+                type: 'm3u8',
+                url: 'https://183.giatvcdn.com/ssh101/ssh101/ledesmitatv/playlist.m3u8',
+                poster: '../img/Poster-Ledesmita-TV.png',
+                icon: 'fa-solid fa-tower-broadcast'
+            },
+            {
+                id: 'kick-principal',
+                label: 'Kick',
+                title: 'Señal Principal • Kick',
+                type: 'iframe',
+                url: 'https://player.kick.com/ledesmitatv',
+                icon: 'fa-solid fa-play'
+            },
+            {
+                id: 'twitch-backup',
+                label: 'Twitch',
+                title: 'Señal Alterna • Twitch',
+                type: 'iframe',
+                url: 'https://player.twitch.tv/?channel=ledesmitatv&parent=ledesmitatv.vercel.app',
+                icon: 'fa-brands fa-twitch'
+            },
+            {
+                id: 'youtube-live',
+                label: 'YouTube',
+                title: 'Señal Oficial • YouTube Live',
+                type: 'iframe',
+                url: 'https://www.youtube.com/embed/live_stream?channel=UC_ID_DEL_CANAL&autoplay=1',
+                icon: 'fa-brands fa-youtube'
+            },
+            {
+                id: 'webcast-externa',
+                label: 'Webcast Oficial',
+                title: 'Señal Web Externa • Times Square',
+                type: 'iframe',
+                url: 'https://balldropshere.com/embed/balldropshere?only=live-video',
+                icon: 'fa-solid fa-globe'
+            }
+        ];
+
+        // =========================================================================
+        // 2. SELECTOR INTERMEDIO: TRANSMISIONES O CÁMARAS DEL EVENTO
+        // =========================================================================
+        const eventCameras = [
+            {
+                id: 'ballcam1-m3u8',
+                label: 'Ball Cam 1',
+                title: 'Ball Cam 1 • One Times Square',
+                type: 'm3u8',
+                url: 'https://1a71359266c5.us-east-1.playback.live-video.net/api/video/v1/us-east-1.602893767837.channel.uXejQGylpRYm.m3u8',
+                poster: 'https://assets.platform.onetimessquare.com/private/ball-cam-poster.webp',
+                icon: 'fa-solid fa-video'
+            },
+            {
+                id: 'cam-ts-north-4k',
+                label: 'TS North 4K',
+                title: 'Times Square North 4K • EarthCam Live',
+                type: 'iframe',
+                url: 'https://www.youtube.com/embed/ZxCeWQ3Lcig&autoplay=1',
+                icon: 'fa-solid fa-video'
+            },
+            {
+                id: 'cam-ts-1560',
+                label: 'TS: 1560 Broadway',
+                title: 'Times Square: 1560 Broadway View Live • AE Signage',
+                type: 'iframe',
+                url: 'https://www.youtube.com/embed/VXo0VqVcbK4&autoplay=1',
+                icon: 'fa-solid fa-video'
+            },
+            {
+                id: 'cam-times-square-2',
+                label: 'Cámara Plaza',
+                title: 'Evento NYE 2027 • Vista General Times Square',
+                type: 'iframe',
+                url: 'https://player.kick.com/ledesmitatv',
+                icon: 'fa-solid fa-camera'
+            }
+        ];
+
+        // =========================================================================
+        // 3. SELECTOR: TRANSMISIONES EN VIVO DE OTRAS PERSONAS (BROADCASTERS)
+        // =========================================================================
+        const communityStreams = [
+            {
+                id: 'broadcaster-1',
+                label: 'Live 1',
+                title: 'Broadcaster NYE • Live 1',
+                type: 'iframe',
+                url: 'https://player.kick.com/ledesmitatv',
+                icon: 'fa-solid fa-user-astronaut'
+            },
+            {
+                id: 'broadcaster-2',
+                label: 'Live 2',
+                title: 'Broadcaster NYE • Live 2',
+                type: 'iframe',
+                url: 'https://balldropshere.com/embed/balldropshere?only=live-video',
+                icon: 'fa-solid fa-broadcast-tower'
+            }
+        ];
+
+        let activeVjsInstance = null;
+
+        function getStreamById(playerId) {
+            return streamPlayers.find(p => p.id === playerId)
+                || eventCameras.find(c => c.id === playerId)
+                || communityStreams.find(s => s.id === playerId)
+                || null;
+        }
+
+        function getButtonIdleClass(playerId) {
+            if (eventCameras.some(c => c.id === playerId)) {
+                return 'player-switch-btn px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 border bg-brand-bg text-sky-200 border-brand-blue/40 hover:border-brand-cyan hover:text-white';
+            }
+            if (communityStreams.some(s => s.id === playerId)) {
+                return 'player-switch-btn px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 border bg-brand-bg text-cyan-200 border-brand-cyan/25 hover:border-brand-cyan hover:text-white';
+            }
+            return 'player-switch-btn px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 border bg-brand-bg text-gray-300 border-brand-border hover:border-brand-cyan/50 hover:text-white';
+        }
+
+        function getButtonActiveClass(playerId) {
+            if (eventCameras.some(c => c.id === playerId)) {
+                return 'player-switch-btn px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 border bg-sky-600 text-white border-brand-cyan shadow-md shadow-sky-950/60';
+            }
+            if (communityStreams.some(s => s.id === playerId)) {
+                return 'player-switch-btn px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 border bg-cyan-600 text-white border-brand-cyan shadow-md shadow-cyan-950/60';
+            }
+            return 'player-switch-btn px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 border bg-brand-blue text-white border-brand-cyan shadow-md shadow-blue-900/50';
+        }
+
+        function renderPlayerButtons() {
+            const officialContainer = document.getElementById('playerButtonsContainer');
+            officialContainer.innerHTML = streamPlayers.map((player) => `
+                <button type="button" onclick="switchPlayer('${player.id}')" 
+                        id="btn-player-${player.id}"
+                        class="${getButtonIdleClass(player.id)}">
+                    <i class="${player.icon}"></i>
+                    <span>${player.label}</span>
+                </button>
+            `).join('');
+
+            const eventCamerasContainer = document.getElementById('eventCamerasContainer');
+            if (!eventCameras.length) {
+                eventCamerasContainer.innerHTML = `<span class="text-xs text-gray-400 px-2">No hay cámaras del evento configuradas.</span>`;
+            } else {
+                eventCamerasContainer.innerHTML = eventCameras.map((cam) => `
+                    <button type="button" onclick="switchPlayer('${cam.id}')" 
+                            id="btn-player-${cam.id}"
+                            class="${getButtonIdleClass(cam.id)}">
+                        <i class="${cam.icon}"></i>
+                        <span>${cam.label}</span>
+                    </button>
+                `).join('');
+            }
+
+            const communityContainer = document.getElementById('communityButtonsContainer');
+            if (!communityStreams.length) {
+                communityContainer.innerHTML = `<span class="text-xs text-gray-400 px-2">Aún no hay transmisiones de terceros agregadas.</span>`;
+                return;
+            }
+
+            communityContainer.innerHTML = communityStreams.map((stream) => `
+                <button type="button" onclick="switchPlayer('${stream.id}')" 
+                        id="btn-player-${stream.id}"
+                        class="${getButtonIdleClass(stream.id)}">
+                    <i class="${stream.icon}"></i>
+                    <span>${stream.label}</span>
+                </button>
+            `).join('');
+        }
+
+        function switchPlayer(playerId) {
+            const selected = getStreamById(playerId);
+            if (!selected) return;
+
+            // Resetear todos los botones y marcar el seleccionado
+            document.querySelectorAll('.player-switch-btn').forEach(btn => {
+                const idFromBtn = btn.id.replace('btn-player-', '');
+                btn.className = getButtonIdleClass(idFromBtn);
+            });
+
+            const activeBtn = document.getElementById(`btn-player-${selected.id}`);
+            if (activeBtn) {
+                activeBtn.className = getButtonActiveClass(selected.id);
+            }
+
+            // Actualizar título en la barra superior del reproductor principal
+            document.getElementById('activeSourceTitle').textContent = selected.title;
+
+            // Limpiar instancia previa de Video.js si existía
+            if (activeVjsInstance) {
+                activeVjsInstance.dispose();
+                activeVjsInstance = null;
+            }
+
+            const viewport = document.getElementById('playerViewport');
+
+            if (selected.type === 'm3u8') {
+                const posterAttr = selected.poster ? `poster="${selected.poster}"` : '';
+
+                viewport.innerHTML = `
+                    <video id="vjs-hls-player" class="video-js vjs-default-skin vjs-big-play-centered" controls preload="auto" playsinline ${posterAttr}>
+                        <source src="${selected.url}" type="application/x-mpegURL">
+                    </video>
+                `;
+                activeVjsInstance = videojs('vjs-hls-player', {
+                    fluid: false,
+                    responsive: true
+                });
+            } else {
+                // Renderizar iframe estándar (Kick, Twitch, YouTube, Web externa)
+                viewport.innerHTML = `
+                    <iframe class="w-full h-full border-0" 
+                            src="${selected.url}" 
+                            title="${selected.title}"
+                            allow="autoplay; fullscreen; encrypted-media"
+                            allowfullscreen="true">
+                    </iframe>
+                `;
+            }
+        }
+
+        // =========================================================================
+        // MODAL Y FORMULARIO PARA SOLICITAR AÑADIR TRANSMISIÓN EN DISCORD
+        // =========================================================================
+        function openAddLiveModal() {
+            document.getElementById('addLiveModal').classList.remove('hidden');
+        }
+
+        function closeAddLiveModal() {
+            document.getElementById('addLiveModal').classList.add('hidden');
+        }
+
+        document.getElementById('addLiveForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const creator = document.getElementById('creatorName').value.trim();
+            const platform = document.getElementById('streamPlatform').value;
+            const discordUser = document.getElementById('discordHandle').value.trim();
+            const url = document.getElementById('streamUrl').value.trim();
+            const notes = document.getElementById('streamNotes').value.trim();
+
+            const summary = [
+                `📌 Solicitud NYE 2027 — 『🔴』agrega-tu-live-nye-2027`,
+                `• Creador / Canal: ${creator}`,
+                `• Discord: ${discordUser}`,
+                `• Plataforma: ${platform}`,
+                `• Enlace: ${url}`,
+                notes ? `• Detalles: ${notes}` : null
+            ].filter(Boolean).join('\n');
+
+            document.getElementById('formSummaryText').textContent = summary;
+            document.getElementById('formSummaryBox').classList.remove('hidden');
+        });
+
+        function copyFormSummary() {
+            const text = document.getElementById('formSummaryText').textContent;
+            if (!text) return;
+            navigator.clipboard.writeText(text);
+        }
+
+        // =========================================================================
+        // CUENTA REGRESIVA Y CONTROL DE ESTADOS (EN VIVO / OFFLINE)
+        // Inicio En Vivo: 31 de Diciembre de 2026 a las 4:00 PM (16:00)
+        // Activación Offline: 1 de Enero de 2027 a las 00:30 AM (00:30)
+        // =========================================================================
+        function initNyeCountdown() {
+            const startLiveDate = new Date('2026-12-31T16:00:00').getTime();
+            const offlineDate = new Date('2027-01-01T00:30:00').getTime();
+
+            const daysEl = document.getElementById('nyeDays');
+            const hoursEl = document.getElementById('nyeHours');
+            const minutesEl = document.getElementById('nyeMinutes');
+            const secondsEl = document.getElementById('nyeSeconds');
+
+            const countdownBox = document.getElementById('nyeCountdown');
+            const liveBanner = document.getElementById('nyeLiveBanner');
+            const offlineBanner = document.getElementById('nyeOfflineBanner');
+
+            const playerStatusIndicator = document.getElementById('playerStatusIndicator');
+            const playerStatusBadge = document.getElementById('playerStatusBadge');
+            const navStatusDot = document.getElementById('navStatusDot');
+
+            function update() {
+                const now = new Date().getTime();
+
+                if (now >= offlineDate) {
+                    // ESTADO OFFLINE (A partir del 1 de enero a las 00:30)
+                    countdownBox.classList.add('hidden');
+                    liveBanner.classList.add('hidden');
+                    offlineBanner.classList.remove('hidden');
+
+                    // Actualizar indicadores visuales a Offline
+                    playerStatusIndicator.innerHTML = `<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-gray-500"></span>`;
+                    playerStatusBadge.className = 'bg-gray-800 text-gray-400 border border-gray-600/40 text-[10px] font-extrabold px-2.5 py-0.5 rounded uppercase';
+                    playerStatusBadge.textContent = 'OFFLINE';
+                    navStatusDot.className = 'w-2 h-2 bg-gray-500 rounded-full';
+                    return;
+                }
+
+                if (now >= startLiveDate) {
+                    // ESTADO EN VIVO (Del 31 dic 4:00 PM al 1 ene 00:30 AM)
+                    countdownBox.classList.add('hidden');
+                    offlineBanner.classList.add('hidden');
+                    liveBanner.classList.remove('hidden');
+
+                    // Actualizar indicadores visuales a En Vivo
+                    playerStatusIndicator.innerHTML = `
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
+                    `;
+                    playerStatusBadge.className = 'bg-red-600/30 text-red-400 border border-red-500/40 text-[10px] font-extrabold px-2.5 py-0.5 rounded uppercase';
+                    playerStatusBadge.textContent = 'EN VIVO AHORA';
+                    navStatusDot.className = 'w-2 h-2 bg-red-500 rounded-full animate-ping';
+                    return;
+                }
+
+                // ESTADO CUENTA REGRESIVA (Antes del evento)
+                countdownBox.classList.remove('hidden');
+                liveBanner.classList.add('hidden');
+                offlineBanner.classList.add('hidden');
+
+                const distance = startLiveDate - now;
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                daysEl.textContent = String(days).padStart(2, '0');
+                hoursEl.textContent = String(hours).padStart(2, '0');
+                minutesEl.textContent = String(minutes).padStart(2, '0');
+                secondsEl.textContent = String(seconds).padStart(2, '0');
+            }
+
+            update();
+            setInterval(update, 1000);
+        }
+
+        // Inicializar botones, primer reproductor y reloj al cargar
+        window.addEventListener('DOMContentLoaded', () => {
+            renderPlayerButtons();
+            switchPlayer(streamPlayers[0].id);
+            initNyeCountdown();
+        });
+    </script>
+</body>
+
+</html>
